@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haddi No1 Brand - Gold & Smoke Premium Grid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #e6e6e6;
+        }
+
+        .top-bar {
+            background-color: #1a1a1a;
+            color: #d4af37;
+            text-align: center;
+            padding: 9px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        header {
+            background-color: #0a0a0a;
+            border-bottom: 1px solid #1a1a1a;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .brand-logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #d4af37;
+            text-shadow: 0px 2px 4px rgba(212, 175, 55, 0.3);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: block;
+            text-align: center;
+        }
+
+        .nav-link {
+            color: #aaaaaa;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 5px 10px;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #d4af37;
+        }
+
+        .content-container {
+            max-width: 950px; /* Width thodi barhai hai taake 3 products line mein fit aa sakein */
+            margin: 0 auto;
+            padding: 45px 15px;
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: normal;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #d4af37;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+
+        /* --- LUXURY 3-COLUMN GRID SYSTEM (GRADE LAYOUT) --- */
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Ek line mein exact 3 products dikhayega */
+            gap: 15px; /* Slots ke darmiyan professional gap */
+            margin-bottom: 25px;
+        }
+
+        .product-card {
+            background-color: #111111;
+            border: 1px solid #222222;
+            padding: 12px;
+            border-radius: 2px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 160px; /* 3-column ke hisab se ideal square layout height */
+            background-color: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 12px;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .quality-badge-container {
+            margin-bottom: 10px;
+        }
+
+        .quality-tag {
+            display: inline-block;
+            background-color: #1a1a1a;
+            color: #cccccc;
+            border: 1px solid #333333;
+            padding: 3px 6px;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 1px;
+        }
+
+        .action-btn {
+            display: block;
+            background-color: #d4af37;
+            color: #000000;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 8px;
+            text-align: center;
+            border-radius: 2px;
+            margin-top: auto;
+        }
+
+        /* --- HOME PAGE EXCLUSIVE --- */
+        .home-hero { text-align: center; max-width: 600px; margin: 0 auto; }
+        .home-main-title { font-size: 32px; font-weight: bold; letter-spacing: 5px; text-transform: uppercase; color: #ffffff; margin-bottom: 8px; }
+        .feature-box { background-color: #111111; border-left: 3px solid #d4af37; border-top: 1px solid #222; border-right: 1px solid #222; border-bottom: 1px solid #222; padding: 18px; border-radius: 2px; text-align: left; margin-bottom: 15px; }
+        .feature-box h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; color: #d4af37; }
+        .feature-box p { font-size: 12px; color: #999999; line-height: 1.4; }
+        .brand-story { background-color: #0a0a0a; padding: 25px; border: 1px dashed #333333; border-radius: 2px; margin-top: 25px; }
+        .brand-story h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; color: #ffffff; }
+        .brand-story p { font-size: 12.5px; color: #aaaaaa; line-height: 1.6; }
+
+        /* --- CONTACT EXCLUSIVE --- */
+        .contact-block { background-color: #111111; border: 1px solid #222222; padding: 25px; border-radius: 2px; margin-bottom: 20px; text-align: center; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .contact-block strong { text-transform: uppercase; font-size: 13px; letter-spacing: 1px; color: #d4af37; display: block; margin-bottom: 8px; }
+
+        footer {
+            background-color: #0a0a0a;
+            padding: 35px 15px;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 40px;
+        }
+
+        /* --- PAGES CONTROLLER --- */
+        .page-section {
+            display: none;
+        }
+        #home-sec {
+            display: block;
+        }
+
+        /* Responsive Breakpoints for Tablet & Mobile Layouts */
+        @media (max-width: 768px) {
+            .premium-grid {
+                grid-template-columns: repeat(2, 1fr); /* Tablet par 2 slots amne-samne dikhenge */
+            }
+        }
+        @media (max-width: 480px) {
+            .premium-grid {
+                grid-template-columns: 1fr; /* Mobile screen par automatic ek single stack ho jayega */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Welcome to Haddi No1 Brand Gold & Smoke Edition</div>
+
+    <header>
+        <div class="brand-logo" onclick="showPage('home-sec')">HADDI</div>
+        <div class="nav-menu">
+            <span class="nav-link" id="link-home" onclick="showPage('home-sec')">Home</span> | 
+            <span class="nav-link" id="link-sheets" onclick="showPage('sheets-sec')">Full Sheets</span> | 
+            <span class="nav-link" id="link-liquids" onclick="showPage('liquids-sec')">Liquids</span> | 
+            <span class="nav-link" id="link-samples" onclick="showPage('samples-sec')">Samples</span> | 
+            <span class="nav-link" id="link-contact" onclick="showPage('contact-sec')">Contact</span>
+        </div>
+    </header>
+
+    <div class="content-container">
+
+        <!-- ================= HOME SECTION ================= -->
+        <div id="home-sec" class="page-section">
+            <div class="home-hero">
+                <h1 class="home-main-title">HADDI No1 BRAND</h1>
+                <p style="color:#d4af37; font-size:12px; letter-spacing:3px; margin-bottom:25px; font-style: italic;">Premium Quality & Ultimate Perfection</p>
+
+                <div class="feature-box">
+                    <h3>100% Trusted Brand</h3>
+                    <p>Built on flawless trust, providing high-end elite export reliability across every single order.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Wholesale Prices</h3>
+                    <p>Get top-tier manufacturing materials directly from elite production lines at uncompromised bulk rates.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Safe Shipping</h3>
+                    <p>Fast, highly secure, and professional premium package logistics managed with absolute security controls.</p>
+                </div>
+
+                <div class="brand-story">
+                    <h4>About Our Materials & Production</h4>
+                    <p>Welcome to the official presentation of Haddi No1 Brand. We specialize in distributing premium grade wholesale solutions, featuring high-definition full sheets, specialized liquids, and custom-cut setups.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FULL SHEETS SECTION (12 SLOTS IN 3-COLUMN GRID) ================= -->
+        <div id="sheets-sec" class="page-section">
+            <h2 class="page-title">Full Sheets Collection</h2>
+            
+            <div class="premium-grid">
+                <!-- Line 1 (3 Products) -->
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 1</h3>
+                    <p class="product-price">Std: 1,000 | Prem: 1,500</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 2</h3>
+                    <p class="product-price">Std: 1,200 | Prem: 1,800</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 3</h3>
+                    <p class="product-price">Std: 1,400 | Prem: 2,100</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+
+                <!-- Line 2 (3 Products) -->
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 4</h3>
+                    <p class="product-price">Std: 1,600 | Prem: 2,400</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 5</h3>
+                    <p class="product-price">Std: 1,800 | Prem: 2,700</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 6</h3>
+                    <p class="product-price">Std: 2,000 | Prem: 3,000</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+
+                <!-- Line 3 (3 Products) -->
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 7</h3>
+                    <p class="product-price">Std: 2,200 | Prem: 3,300</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 8</h3>
+                    <p class="product-price">Std: 2,400 | Prem: 3,600</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 9</h3>
+                    <p class="product-price">Std: 2,600 | Prem: 3,900</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+
+                <!-- Line 4 (3 Products) -->
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 10</h3>
+                    <p class="product-price">Std: 2,800 | Prem: 4,200</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 11</h3>
+                    <p class="product-price">Std: 3,000 | Prem: 4,500</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Full Sheet Slot 12</h3>
+                    <p class="product-price">Std: 3,200 | Prem: 4,800</p>
+                    <div class="quality-badge-container"><span class="quality-tag">Std</span><span class="quality-tag">Prem</span></div>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LIQUIDS SECTION (5 SLOTS IN 3-COLUMN GRID) ================= -->
+        <div id="liquids-sec" class="page-section">
+            <h2 class="page-title">Liquid Items Collection</h2>
+            <div class="premium-grid">
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Liquid Slot 1</h3>
+                    <p class="product-price">Std: 1,500 | Prem: 2,500</p>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Liquid Slot 2</h3>
+                    <p class="product-price">Std: 1,800 | Prem: 2,800</p>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Liquid Slot 3</h3>
+                    <p class="product-price">Std: 2,200 | Prem: 3,200</p>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Liquid Slot 4</h3>
+                    <p class="product-price">Std: 2,500 | Prem: 3,800</p>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Liquid Slot 5</h3>
+                    <p class="product-price">Std: 3,000 | Prem: 4,500</p>
+                    <a href="#" class="action-btn">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SAMPLES SECTION (2 SLOTS IN 3-COLUMN GRID) ================= -->
+        <div id="samples-sec" class="page-section">
+            <h2 class="page-title">Free & Premium Samples</h2>
+            <div class="premium-grid">
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Sample Pack 1</h3>
+                    <p class="product-price">Std: Free | Prem: 400</p>
+                    <a href="#" class="action-btn">Request Sample</a>
+                </div>
+                <div class="product-card">
+                    <div class="image-placeholder"></div>
+                    <h3 class="product-name">Sample Pack 2</h3>
+                    <p class="product-price">Std: Free | Prem: 500</p>
+                    <a href="#" class="action-btn">Request Sample</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= CONTACT SECTION ================= -->
+        <div id="contact-sec" class="page-section">
+            <h2 class="page-title">Contact Information</h2>
+            <div class="contact-block">
+                <strong>Head Office Corporate Location</strong>
+                <p>Peshawar, Pakistan</p>
+            </div>
+            <div class="contact-block">
+                <strong>Wholesale Support Connection</strong>
+                <p>WhatsApp Business Account Active</p>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p style="font-size: 15px; font-weight: bold; letter-spacing: 3px; color: #d4af37;">HADDI No1 BRAND</p>
+        <p style="font-size: 11px; color: #444444; margin-top: 12px;">&copy; 2026 HADDI Brand. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function showPage(sectionId) {
+            var sections = document.getElementsByClassName('page-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].style.display = 'none';
+            }
+            document.getElementById(sectionId).style.display = 'block';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+
+</body>
+</html>
